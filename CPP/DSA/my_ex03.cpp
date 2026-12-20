@@ -90,7 +90,21 @@ class SinglyLinkedList{
             size++;
 
         }
+        void reverse(){
+            Node *prev = nullptr;
+            Node *current = head;
 
+            while(current != nullptr){
+                Node *temp = current->next;
+
+                current->next = prev;
+                prev = current;
+                current = temp;
+            }
+            tail = head;
+            head = prev;
+        }
+        
         void DeleteAtFirst(){
             if (head == nullptr){
                 cout<<"Empty List"<<endl;
